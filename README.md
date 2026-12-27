@@ -1,4 +1,4 @@
-# Portfolio tracker
+# Investment Tracker
 
 A **local** dashboard to follow savings accounts, ISAs, brokerage accounts, life
 insurance, pensions and crowdfunding, asset by asset.
@@ -12,11 +12,11 @@ You need Python 3.9 or later and a recent browser (Chrome 117, Firefox 119,
 Safari 17.4 or later).
 
 ```bash
-git clone https://github.com/AmauryFaure/suivi-patrimoine.git
+git clone https://github.com/AmauryFaure/investment-tracker.git
 ```
 
 ```bash
-cd suivi-patrimoine
+cd investment-tracker
 ```
 
 To have a look with made-up data (a throwaway copy, nothing is kept):
