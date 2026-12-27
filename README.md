@@ -1,15 +1,15 @@
-# Suivi de patrimoine
+# Portfolio tracker
 
-Un tableau de bord **local** pour suivre livrets, PEA, compte-titres, assurance vie,
-PER et placements participatifs, support par support.
+A **local** dashboard to follow savings accounts, ISAs, brokerage accounts, life
+insurance, pensions and crowdfunding, asset by asset.
 
-Aucune connexion à vos banques, aucun compte à créer, aucune dépendance à installer.
-Vos données restent dans des fichiers CSV sur votre machine.
+No connection to your banks, no account to create, nothing to install but Python.
+Your data stays in CSV files on your machine. Amounts are in euros.
 
-## Démarrer
+## Start
 
-Il faut Python 3.9 ou plus récent et un navigateur récent (Chrome 117, Firefox 119,
-Safari 17.4 ou plus).
+You need Python 3.9 or later and a recent browser (Chrome 117, Firefox 119,
+Safari 17.4 or later).
 
 ```bash
 git clone https://github.com/AmauryFaure/suivi-patrimoine.git
@@ -19,84 +19,80 @@ git clone https://github.com/AmauryFaure/suivi-patrimoine.git
 cd suivi-patrimoine
 ```
 
-Pour découvrir avec des données fictives (une copie jetable, rien n'est gardé) :
+To have a look with made-up data (a throwaway copy, nothing is kept):
 
 ```bash
 python3 tracker.py --demo
 ```
 
-La démo s'ouvre sur <http://127.0.0.1:8770>, sans gêner un tracker déjà lancé.
+The demo opens on <http://127.0.0.1:8770>, without disturbing a tracker already running.
 
-Pour commencer avec les vôtres :
+To start with your own:
 
 ```bash
 python3 tracker.py
 ```
 
-La page s'ouvre sur <http://127.0.0.1:8765>. Ctrl+C arrête le serveur.
-Sur macOS, un double-clic sur `Patrimoine.command` suffit.
+The page opens on <http://127.0.0.1:8765>. Ctrl+C stops the server.
+On macOS, double-clicking `Portfolio.command` does the same.
 
-## Ce qu'on y trouve
+Everything else happens in the page.
 
-- **Vue d'ensemble** : total, évolution dans le temps, répartition.
-- **Par support** : un même fonds cumulé sur plusieurs comptes, avec ses frais.
-- **Par compte** : totaux par compte et par nature de placement.
-- **Opérations** : achats, ventes, versements, retraits, intérêts, avec filtres.
-- **Mise à jour** : cours saisis à la main, compte courant et autres avoirs.
+## What you get
 
-## Saisir ses placements
+- **Overview**: net worth, how it evolved, how it is split.
+- **By asset**: one fund summed across several accounts, with its fees.
+- **By account**: totals per account and per kind of investment.
+- **Operations**: buys, sells, deposits, withdrawals, interest, with filters.
+- **Update**: prices and tickers, current account and other holdings.
 
-1. **Livrets** : *Opérations* → *Nouveau compte…* → classe « Épargne ». Commencez par
-   un versement égal au solde actuel.
-2. **Titres** : classe « Bourse », une opération par achat ou vente. *Montant* est ce
-   qui a été débité, frais compris ; *Dont frais* isole la part des frais.
-3. **Le reste** (compte courant, crowdfunding, objets) : *Mise à jour* → *Compte
-   courant et autres avoirs*. Les types « Compte courant » et « Espèces » comptent
-   dans le total mais pas dans la courbe.
+## Entering your investments
 
-## Cours automatiques
+1. **Savings accounts**: *Operations* → *New account…* → class “Savings”. Start with
+   a deposit equal to the current balance.
+2. **Securities**: class “Investments”, one operation per buy or sell. *Amount* is
+   what was debited, fees included; *Of which fees* isolates the fees.
+3. **The rest** (current account, crowdfunding, objects): *Update* → *Current account
+   and other holdings*. The types “Current account” and “Cash” count in the total but
+   not in the curve.
 
-Indiquez un **symbole Yahoo Finance** à la création d'un support (`AIR.PA` pour une
-action à Paris ; pour un fonds, cherchez son ISIN sur Yahoo Finance, le symbole
-ressemble souvent à `0P….F`). Vous pouvez aussi remplir la colonne `cotation` de
-`donnees/supports.csv`.
+## Automatic prices
 
-À l'ouverture de la page, ces symboles (et eux seuls, jamais vos montants) sont
-envoyés à Yahoo Finance, source gratuite et non officielle. Les cours en USD et GBP
-sont convertis en euros. Un cours vieux de plus de 10 jours, ou qui s'écarte de plus
-de 30 % du précédent, est refusé et signalé. Sans symbole, le support reste manuel et
-rien n'est envoyé.
+Give a **Yahoo Finance ticker** to an asset, when you create it or later in *Update*
+(`AIR.PA` for a share listed in Paris; for a fund, search its ISIN on Yahoo Finance,
+the ticker often looks like `0P….F`).
 
-## Refaire la courbe
+When the page opens, those tickers (only them, never your amounts) are sent to Yahoo
+Finance, a free and unofficial source. USD and GBP prices are converted to euros. A
+price older than 10 days, or more than 30% away from the previous one, is refused and
+reported. Without a ticker, the asset stays manual and nothing is sent.
 
-Chaque enregistrement ajoute un point à la date du jour. Après avoir saisi des
-opérations passées, recalculez la courbe semaine par semaine :
+## Rebuilding the curve
 
-```bash
-python3 reconstruire.py
-```
+Every save adds a point at today's date. After entering past operations, press
+**Rebuild curve** on the overview: the curve is recomputed week by week, from the
+date of your first operation or holding.
 
-Sans cours historique disponible, la valeur est estimée entre le prix payé et le
-dernier cours connu. L'ancien historique est conservé à côté.
+Without a price history, values are estimated between the price you paid and the
+last known price. The previous curve is kept next to the new one.
 
-## Vos données
+## Your data
 
-Tout est dans `donnees/`, ignoré par git :
+Everything is in `data/`, ignored by git:
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| `operations.csv` | le journal des opérations |
-| `supports.csv` | catégorie, dernier cours et symbole de chaque support |
-| `avoirs.csv` | compte courant et autres avoirs |
-| `historique.csv` | totaux par classe et par date |
+| `operations.csv` | the log of operations |
+| `assets.csv` | category, last price and ticker of each asset |
+| `holdings.csv` | current account and other holdings |
+| `history.csv` | totals per class and date |
 
-La version précédente de chaque fichier est gardée en `.bak`. Les fichiers ne sont
-**pas chiffrés** : protégez votre session et ne les versionnez pas. La variable
-`PATRIMOINE_DONNEES` permet de les placer ailleurs, `PATRIMOINE_PORT` de changer de
-port.
+The previous version of each file is kept as `.bak`. The files are **not
+encrypted**: lock your session and do not commit them. The `PORTFOLIO_DATA`
+variable moves them elsewhere, `PORTFOLIO_PORT` changes the port.
 
-Le serveur n'écoute que sur `127.0.0.1` et refuse les requêtes venant d'un autre site.
-Il n'a pas de mot de passe : ne l'exposez pas sur un réseau.
+The server only listens on `127.0.0.1` and refuses requests coming from other sites.
+It has no password: do not expose it on a network.
 
 ## Tests
 
@@ -104,11 +100,11 @@ Il n'a pas de mot de passe : ne l'exposez pas sur un réseau.
 python3 -m unittest
 ```
 
-## Avertissement
+## Disclaimer
 
-Outil de suivi personnel, sans garantie. Il ne donne aucun conseil financier ou
-fiscal, et ses chiffres ne remplacent pas vos relevés.
+A personal tracking tool, without warranty. It gives no financial or tax advice, and
+its figures do not replace your statements.
 
-## Licence
+## License
 
 [MIT](LICENSE)

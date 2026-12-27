@@ -1,691 +1,705 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon patrimoine</title>
+<title>My portfolio</title>
 <style>
 :root {
   color-scheme: light;
-  --plan: #f5f5f7; --surface: #ffffff; --creux: #f1f1f4; --texte: #141417; --discret: #6e6e78;
-  --grille: #ececf0; --bord: rgba(15,15,25,.07); --ombre: 0 1px 2px rgba(15,15,25,.04), 0 8px 28px rgba(15,15,25,.05);
-  --accent: #141417; --sur-accent: #ffffff; --bon: #00731a; --fond-bon: #e3f5e6; --mauvais: #c22f30; --fond-mauvais: #fdeaea;
+  --page: #f5f5f7; --surface: #ffffff; --sunken: #f1f1f4; --ink: #141417; --muted: #6e6e78;
+  --grid: #ececf0; --border: rgba(15,15,25,.07); --shadow: 0 1px 2px rgba(15,15,25,.04), 0 8px 28px rgba(15,15,25,.05);
+  --accent: #141417; --on-accent: #ffffff; --good: #00731a; --bg-good: #e3f5e6; --bad: #c22f30; --bg-bad: #fdeaea;
   --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --plan: #0c0c0e; --surface: #17171a; --creux: #232328; --texte: #f2f2f4; --discret: #9b9ba5;
-    --grille: #29292f; --bord: rgba(255,255,255,.07); --ombre: none;
-    --accent: #f2f2f4; --sur-accent: #141417; --bon: #5fd065; --fond-bon: #15301a; --mauvais: #f07b7c; --fond-mauvais: #3a1b1c;
+    --page: #0c0c0e; --surface: #17171a; --sunken: #232328; --ink: #f2f2f4; --muted: #9b9ba5;
+    --grid: #29292f; --border: rgba(255,255,255,.07); --shadow: none;
+    --accent: #f2f2f4; --on-accent: #141417; --good: #5fd065; --bg-good: #15301a; --bad: #f07b7c; --bg-bad: #3a1b1c;
     --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
   }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--plan); color: var(--texte); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-.cadre { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100vh; }
-aside { position: sticky; top: 0; height: 100vh; padding: 28px 14px; border-right: 1px solid var(--bord); }
-.marque { font-size: 17px; font-weight: 700; letter-spacing: -.02em; padding: 0 12px 24px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.frame { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100vh; }
+aside { position: sticky; top: 0; height: 100vh; padding: 28px 14px; border-right: 1px solid var(--border); }
+.brand { font-size: 17px; font-weight: 700; letter-spacing: -.02em; padding: 0 12px 24px; }
 nav { display: grid; gap: 4px; }
-nav button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; color: var(--discret); font-weight: 500; padding: 9px 12px; }
-nav button:hover { background: var(--creux); color: var(--texte); opacity: 1; }
-nav button[aria-selected="true"] { background: var(--surface); color: var(--texte); font-weight: 600; box-shadow: var(--ombre); }
+nav button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; color: var(--muted); font-weight: 500; padding: 9px 12px; }
+nav button:hover { background: var(--sunken); color: var(--ink); opacity: 1; }
+nav button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
 nav svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 main { width: 100%; max-width: 1120px; margin: 0 auto; padding: 32px 32px 64px; }
 h1 { font-size: 26px; letter-spacing: -.03em; margin: 0 0 20px; }
 h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
-section { background: var(--surface); border: 1px solid var(--bord); border-radius: 18px; box-shadow: var(--ombre); padding: 22px 24px; margin-bottom: 16px; }
-.entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.heros { font-size: clamp(36px, 5vw, 52px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; margin: 2px 0 8px; }
-.trois { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 16px; }
-.deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 16px; }
-.trois section, .deux section { margin: 0; }
-.chiffre { font-size: 26px; font-weight: 650; letter-spacing: -.03em; margin: 6px 0 8px; }
-.discret { color: var(--discret); }
-.petit { font-size: 12px; }
-.pastille { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--creux); color: var(--discret); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pastille.hausse { background: var(--fond-bon); color: var(--bon); } .pastille.baisse { background: var(--fond-mauvais); color: var(--mauvais); }
-.segments { display: inline-flex; background: var(--creux); border-radius: 10px; padding: 3px; align-self: start; }
-.segments button { background: none; color: var(--discret); padding: 4px 12px; font-size: 12px; border-radius: 8px; }
-.segments button[aria-pressed="true"] { background: var(--surface); color: var(--texte); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
-.legende { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--discret); font-size: 12px; }
-.puce { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 7px; flex: none; }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 16px; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.hero { font-size: clamp(36px, 5vw, 52px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; margin: 2px 0 8px; }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.three section, .two section { margin: 0; }
+.figure { font-size: 26px; font-weight: 650; letter-spacing: -.03em; margin: 6px 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--sunken); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pill.up { background: var(--bg-good); color: var(--good); } .pill.down { background: var(--bg-bad); color: var(--bad); }
+.segments { display: inline-flex; background: var(--sunken); border-radius: 10px; padding: 3px; align-self: start; }
+.segments button { background: none; color: var(--muted); padding: 4px 12px; font-size: 12px; border-radius: 8px; }
+.segments button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 12px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 7px; flex: none; }
 svg.graph { display: block; width: 100%; height: auto; margin-top: 10px; }
-svg.graph text { fill: var(--discret); font-size: 11px; font-variant-numeric: tabular-nums; }
-.anneau { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
-.anneau svg { width: 150px; height: 150px; }
-.ligne-legende { display: flex; align-items: center; padding: 4px 0; }
-.ligne-legende span:nth-child(2) { flex: 1; }
-.ligne-legende b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.barre { margin-bottom: 12px; }
-.barre > div:first-child { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
-.piste { height: 6px; border-radius: 99px; background: var(--creux); overflow: hidden; }
-.piste div { height: 100%; border-radius: 99px; background: var(--s1); }
-.defile { overflow-x: auto; }
+svg.graph text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.donut { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
+.donut svg { width: 150px; height: 150px; }
+.row-legend { display: flex; align-items: center; padding: 4px 0; }
+.row-legend span:nth-child(2) { flex: 1; }
+.row-legend b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { margin-bottom: 12px; }
+.bar > div:first-child { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+.track { height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.track div { height: 100%; border-radius: 99px; background: var(--s1); }
+.scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th, td { padding: 11px 6px; text-align: right; border-top: 1px solid var(--grille); white-space: nowrap; }
-th { border-top: 0; padding-top: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--discret); }
+th, td { padding: 11px 6px; text-align: right; border-top: 1px solid var(--grid); white-space: nowrap; }
+th { border-top: 0; padding-top: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 th:first-child, td:first-child { text-align: left; padding-left: 0; white-space: normal; min-width: 200px; }
 th:last-child, td:last-child { padding-right: 0; }
-tbody tr:hover td { background: color-mix(in srgb, var(--creux) 55%, transparent); }
-.titre { display: flex; gap: 12px; align-items: center; font-weight: 500; }
-.jeton { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; font-size: 12px; font-weight: 700; color: var(--teinte); background: color-mix(in srgb, var(--teinte) 14%, transparent); }
-.titre small { display: block; color: var(--discret); font-weight: 400; }
-label { display: grid; gap: 6px; font-size: 12px; font-weight: 500; color: var(--discret); }
-input, select { font: inherit; font-size: 14px; color: var(--texte); background: var(--creux); border: 1px solid transparent; border-radius: 10px; padding: 0 12px; height: 38px; width: 100%; min-width: 0; }
-input:focus, select:focus { outline: none; background: var(--surface); border-color: var(--texte); }
+tbody tr:hover td { background: color-mix(in srgb, var(--sunken) 55%, transparent); }
+.heading { display: flex; gap: 12px; align-items: center; font-weight: 500; }
+.token { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; font-size: 12px; font-weight: 700; color: var(--tint); background: color-mix(in srgb, var(--tint) 14%, transparent); }
+.heading small { display: block; color: var(--muted); font-weight: 400; }
+label { display: grid; gap: 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+input, select { font: inherit; font-size: 14px; color: var(--ink); background: var(--sunken); border: 1px solid transparent; border-radius: 10px; padding: 0 12px; height: 38px; width: 100%; min-width: 0; }
+input:focus, select:focus { outline: none; background: var(--surface); border-color: var(--ink); }
 td input { width: 130px; text-align: right; }
-button { font: inherit; font-weight: 600; color: var(--sur-accent); background: var(--accent); border: 0; border-radius: 10px; padding: 9px 18px; cursor: pointer; }
+button { font: inherit; font-weight: 600; color: var(--on-accent); background: var(--accent); border: 0; border-radius: 10px; padding: 9px 18px; cursor: pointer; }
 button:hover { opacity: .88; } button:disabled { opacity: .4; }
 button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
-button.lien { background: none; color: var(--discret); padding: 2px 8px; font-size: 18px; font-weight: 400; }
-button.lien:hover { color: var(--mauvais); }
-.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 16px; }
-.large { grid-column: span 2; }
-#date-cours { width: 180px; }
-#cours > label { justify-content: start; margin-bottom: 18px; }
-#cours > button { margin-top: 16px; }
-#bulle, #message { position: fixed; display: none; z-index: 2; border-radius: 12px; padding: 10px 14px; white-space: pre; background: var(--accent); color: var(--sur-accent); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-#bulle { pointer-events: none; font-size: 12px; font-variant-numeric: tabular-nums; }
+button.link { background: none; color: var(--muted); padding: 2px 8px; font-size: 18px; font-weight: 400; }
+button.link:hover { color: var(--bad); }
+button.quiet { background: var(--sunken); color: var(--ink); font-size: 12px; padding: 6px 12px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.wide { grid-column: span 2; }
+#date-prices { width: 180px; }
+#prices > label { justify-content: start; margin-bottom: 18px; }
+#prices > button { margin-top: 16px; }
+#tooltip, #message { position: fixed; display: none; z-index: 2; border-radius: 12px; padding: 10px 14px; white-space: pre; background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+#tooltip { pointer-events: none; font-size: 12px; font-variant-numeric: tabular-nums; }
 #message { bottom: 24px; left: 50%; transform: translateX(-50%); font-weight: 600; white-space: normal; }
-.vue { display: none; } .vue.active { display: block; }
+.view { display: none; } .view.active { display: block; }
 @media (max-width: 760px) {
-  .cadre { display: block; }
+  .frame { display: block; }
   aside { position: static; height: auto; padding: 14px 12px 0; border: 0; }
-  .marque { padding-bottom: 10px; }
+  .brand { padding-bottom: 10px; }
   nav { display: flex; overflow-x: auto; }
   nav button { width: auto; white-space: nowrap; }
   main { padding: 12px 12px 48px; }
-  .deux { grid-template-columns: 1fr; }
-  .anneau { grid-template-columns: 1fr; }
-  .large { grid-column: auto; }
+  .two { grid-template-columns: 1fr; }
+  .donut { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
 }
   @media (min-width: 721px) and (max-width: 1100px) {
     th, td { padding-left: 3px; padding-right: 3px; font-size: 13px; }
     th { font-size: 10px; letter-spacing: 0; }
     th:first-child, td:first-child { min-width: 130px; }
   }
-  .filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
-  .filtres input { flex: 1 1 180px; width: auto; background: var(--surface); }
-  .filtres select { flex: 0 1 190px; width: auto; background: var(--surface); }
-  section .filtres input, section .filtres select { background: var(--creux); }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .filters input { flex: 1 1 180px; width: auto; background: var(--surface); }
+  .filters select { flex: 0 1 190px; width: auto; background: var(--surface); }
+  section .filters input, section .filters select { background: var(--sunken); }
 </style>
 </head>
 <body>
-<div class="cadre">
+<div class="frame">
 <aside>
-  <div class="marque">Patrimoine</div>
+  <div class="brand">Portfolio</div>
   <nav role="tablist">
-    <button role="tab" data-vue="vue-ensemble" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg>Vue d'ensemble</button>
-    <button role="tab" data-vue="vue-supports"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg>Par support</button>
-    <button role="tab" data-vue="vue-comptes"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l3-3h12l3 3M15 13h3"/></svg>Par compte</button>
-    <button role="tab" data-vue="vue-operations"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>Opérations</button>
-    <button role="tab" data-vue="vue-maj"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Mise à jour</button>
+    <button role="tab" data-view="view-overview" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg>Overview</button>
+    <button role="tab" data-view="view-assets"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg>By asset</button>
+    <button role="tab" data-view="view-accounts"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l3-3h12l3 3M15 13h3"/></svg>By account</button>
+    <button role="tab" data-view="view-operations"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>Operations</button>
+    <button role="tab" data-view="view-update"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Update</button>
   </nav>
 </aside>
 <main>
-  <div class="vue active" id="vue-ensemble">
+  <div class="view active" id="view-overview">
     <section>
-      <div class="entete">
-        <div><div class="discret">Patrimoine total</div><div class="heros" id="total"></div><div id="variation"></div></div>
-        <div class="segments" id="periodes"></div>
+      <div class="header">
+        <div><div class="muted">Total net worth</div><div class="hero" id="total"></div><div id="variation"></div></div>
+        <div class="tools"><button type="button" class="quiet" id="rebuild" title="Recompute past values from the dates of your operations">Rebuild curve</button><div class="segments" id="periods"></div></div>
       </div>
-      <div class="legende" id="leg-classes"></div>
+      <div class="legend" id="leg-classes"></div>
       <div id="graph-classes"></div>
     </section>
-    <div class="trois" id="tuiles"></div>
+    <div class="three" id="tiles"></div>
     <section>
-      <div class="entete"><h2>Performance en bourse</h2><div class="legende" id="leg-bourse"></div></div>
-      <div id="graph-bourse"></div>
+      <div class="header"><h2>Investment performance</h2><div class="legend" id="leg-listed"></div></div>
+      <div id="graph-listed"></div>
     </section>
-    <div class="deux">
-      <section><div class="entete"><h2>Par catégorie</h2></div><div id="par-categorie"></div></section>
-      <section><div class="entete"><h2>Par enveloppe</h2></div><div id="par-enveloppe"></div></section>
+    <div class="two">
+      <section><div class="header"><h2>By category</h2></div><div id="by-category"></div></section>
+      <section><div class="header"><h2>By account</h2></div><div id="by-account"></div></section>
     </div>
   </div>
 
-  <div class="vue" id="vue-supports">
-    <h1>Par support</h1>
-    <div class="filtres" id="f-support"><input type="search" data-f="q" placeholder="Rechercher un nom…" aria-label="Rechercher"><select data-f="compte" aria-label="compte"></select><select data-f="nature" aria-label="nature"></select><button type="button" class="lien" hidden>Effacer</button></div>
-    <section><div class="entete"><div><h2>Total par support</h2><div class="discret petit">Tous comptes confondus, avec les frais d'entrée et de gestion saisis.</div></div></div><div class="defile"><table id="par-support"></table></div></section>
-    <p class="discret petit">Investi = achats moins ventes, frais compris. Gain = valeur moins investi, plus-values déjà encaissées comprises.</p>
+  <div class="view" id="view-assets">
+    <h1>By asset</h1>
+    <div class="filters" id="f-asset"><input type="search" data-f="q" placeholder="Search a name…" aria-label="Search"><select data-f="accountLabel" aria-label="account"></select><select data-f="nature" aria-label="kind"></select><button type="button" class="link" hidden>Clear</button></div>
+    <section><div class="header"><div><h2>Total per asset</h2><div class="muted small">All accounts combined, with the fees you recorded.</div></div></div><div class="scroll"><table id="by-asset"></table></div></section>
+    <p class="muted small">Invested = buys minus sells, fees included. Gain = value minus invested, realised gains included.</p>
   </div>
 
-  <div class="vue" id="vue-comptes">
-    <h1>Par compte</h1>
-    <div class="filtres" id="f-comptes"><input type="search" data-f="q" placeholder="Rechercher un nom…" aria-label="Rechercher"><select data-f="compte" aria-label="compte"></select><select data-f="nature" aria-label="nature"></select><button type="button" class="lien" hidden>Effacer</button></div>
-    <section><div class="entete"><h2>Total par compte</h2></div><div class="defile"><table id="par-compte"></table></div></section>
-    <section><div class="entete"><h2>Par nature de placement</h2></div><div class="defile"><table id="par-nature"></table></div></section>
+  <div class="view" id="view-accounts">
+    <h1>By account</h1>
+    <div class="filters" id="f-accounts"><input type="search" data-f="q" placeholder="Search a name…" aria-label="Search"><select data-f="accountLabel" aria-label="account"></select><select data-f="nature" aria-label="kind"></select><button type="button" class="link" hidden>Clear</button></div>
+    <section><div class="header"><h2>Total per account</h2></div><div class="scroll"><table id="account-totals"></table></div></section>
+    <section><div class="header"><h2>By kind of investment</h2></div><div class="scroll"><table id="by-nature"></table></div></section>
     <div id="positions"></div>
-    <section><div class="entete"><h2>Autres avoirs</h2></div><div class="defile"><table id="avoirs"></table></div></section>
-    <p class="discret petit">« Cours non daté » : à vérifier.</p>
+    <section><div class="header"><h2>Other holdings</h2></div><div class="scroll"><table id="holdings"></table></div></section>
+    <p class="muted small">“Undated price”: worth checking.</p>
   </div>
 
-  <div class="vue" id="vue-operations">
-    <h1>Opérations</h1>
+  <div class="view" id="view-operations">
+    <h1>Operations</h1>
     <section>
-      <div class="entete"><h2>Nouvelle opération</h2></div>
+      <div class="header"><h2>New operation</h2></div>
       <form id="operation">
-        <div class="grille">
-          <label>Compte <select id="compte"></select></label>
-          <label class="nouveau-compte">Classe <select id="classe"><option>Bourse</option><option>Épargne</option></select></label>
-          <label class="nouveau-compte">Enveloppe <input id="enveloppe" placeholder="PEA, PER, LEP…"></label>
-          <label class="nouveau-compte">Établissement <input id="etablissement"></label>
+        <div class="grid">
+          <label>Account <select id="accountLabel"></select></label>
+          <label class="new-account">Class <select id="asset_class"><option value="Investments">Investments</option><option value="Savings">Savings</option></select></label>
+          <label class="new-account">Account name <input id="account" placeholder="Brokerage, ISA, savings…"></label>
+          <label class="new-account">Institution <input id="institution"></label>
           <label>Type <select id="type"></select></label>
           <label>Date <input type="date" id="date" required></label>
-          <label class="bourse large">Support <input id="support" list="liste-supports" placeholder="Choisir ou saisir un nouveau"></label>
-          <label class="bourse nouveau-support">Catégorie <input id="categorie" list="liste-categories"></label>
-          <label class="bourse nouveau-support">Symbole Yahoo (facultatif) <input id="cotation" placeholder="ex. : AIR.PA"></label>
-          <label>Montant (€) <input id="montant" inputmode="decimal" required></label>
-          <label class="bourse">Parts <input id="parts" inputmode="decimal"></label>
-          <label class="bourse">Dont frais (€) <input id="frais" inputmode="decimal"></label>
+          <label class="listed wide">Asset <input id="asset" list="list-assets" placeholder="Pick one or type a new name"></label>
+          <label class="listed new-asset">Category <input id="category" list="list-categories"></label>
+          <label class="listed new-asset">Yahoo ticker (optional) <input id="ticker" placeholder="e.g. AIR.PA"></label>
+          <label>Amount (€) <input id="amount" inputmode="decimal" required></label>
+          <label class="listed">Units <input id="units" inputmode="decimal"></label>
+          <label class="listed">Of which fees (€) <input id="fees" inputmode="decimal"></label>
         </div>
-        <button>Ajouter l'opération</button>
-        <datalist id="liste-supports"></datalist><datalist id="liste-categories"></datalist>
+        <button>Add operation</button>
+        <datalist id="list-assets"></datalist><datalist id="list-categories"></datalist>
       </form>
     </section>
-    <section><div class="entete"><h2>Journal</h2><span class="discret petit" id="nb-operations"></span></div><div class="filtres" id="f-journal"><input type="search" data-f="q" placeholder="Rechercher un nom…" aria-label="Rechercher"><select data-f="compte" aria-label="compte"></select><select data-f="type" aria-label="type"></select><select data-f="annee" aria-label="annee"></select><button type="button" class="lien" hidden>Effacer</button></div><div class="defile"><table id="operations"></table></div></section>
+    <section><div class="header"><h2>Log</h2><span class="muted small" id="nb-operations"></span></div><div class="filters" id="f-log"><input type="search" data-f="q" placeholder="Search a name…" aria-label="Search"><select data-f="accountLabel" aria-label="account"></select><select data-f="type" aria-label="type"></select><select data-f="year" aria-label="year"></select><button type="button" class="link" hidden>Clear</button></div><div class="scroll"><table id="operations"></table></div></section>
   </div>
 
-  <div class="vue" id="vue-maj">
-    <h1>Mise à jour</h1>
+  <div class="view" id="view-update">
+    <h1>Update</h1>
     <section>
-      <div class="entete">
-        <div><h2>Cours des supports détenus</h2><div class="discret petit">Les supports cotés se mettent à jour à l'ouverture. Les autres se saisissent ici.</div></div>
-        <button type="button" id="actualiser">Actualiser les cours cotés</button>
+      <div class="header">
+        <div><h2>Prices and tickers of the assets you hold</h2><div class="muted small">Listed assets refresh when the page opens. Enter the others here.</div></div>
+        <button type="button" id="refresh">Refresh listed prices</button>
       </div>
-      <p id="bilan" class="discret petit"></p>
-      <form id="cours">
-        <label>Cours relevés le <input type="date" id="date-cours" required></label>
-        <div class="defile"><table id="table-cours"></table></div>
-        <button>Enregistrer les cours modifiés</button>
+      <p id="summary" class="muted small"></p>
+      <form id="prices">
+        <label>Prices as of <input type="date" id="date-prices" required></label>
+        <div class="scroll"><table id="table-prices"></table></div>
+        <button>Save changes</button>
       </form>
     </section>
     <section>
-      <div class="entete"><h2>Compte courant et autres avoirs</h2></div>
-      <form id="avoir">
-        <div class="grille">
-          <label>Nom <input id="avoir-nom" list="liste-avoirs" required></label>
-          <label>Type <input id="avoir-enveloppe" placeholder="Compte courant, plateforme, Autre…"></label>
-          <label>Valeur (€) <input id="avoir-valeur" inputmode="decimal" required></label>
-          <label>Prix d'achat (€) <input id="avoir-investi" inputmode="decimal"></label>
-          <label>Nature <input id="avoir-nature" list="liste-natures" placeholder="Obligations, Actions non cotées…"></label>
-          <label>Investi le <input type="date" id="avoir-date"></label>
+      <div class="header"><h2>Current account and other holdings</h2></div>
+      <form id="holding">
+        <div class="grid">
+          <label>Name <input id="holding-name" list="list-holdings" required></label>
+          <label>Type <input id="holding-account" placeholder="Current account, platform, Other…"></label>
+          <label>Value (€) <input id="holding-value" inputmode="decimal" required></label>
+          <label>Purchase price (€) <input id="holding-invested" inputmode="decimal"></label>
+          <label>Nature <input id="holding-nature" list="list-natures" placeholder="Bonds, Private equity…"></label>
+          <label>Invested on <input type="date" id="holding-date"></label>
         </div>
-        <button>Enregistrer</button>
-        <datalist id="liste-avoirs"></datalist>
-        <datalist id="liste-natures"><option value="Actions non cotées"><option value="Obligations"><option value="Immobilier"><option value="Crypto"><option value="Objet"></datalist>
+        <button>Save</button>
+        <datalist id="list-holdings"></datalist>
+        <datalist id="list-natures"><option value="Private equity"><option value="Bonds"><option value="Property"><option value="Crypto"><option value="Object"></datalist>
       </form>
     </section>
   </div>
 </main>
 </div>
-<div id="bulle"></div>
+<div id="tooltip"></div>
 <div id="message" role="status"></div>
 
 <script>
 const $ = (s) => document.querySelector(s);
-const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
-const signe = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", signDisplay: "exceptZero" });
-const nombre = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 4 });
-const pourcent = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" });
-const jour = (d) => (d ? new Date(d + "T12:00").toLocaleDateString("fr-FR") : "non daté");
-const texte = (n) => String(n).replace(".", ",");
+const euros = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR" });
+const signed = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR", signDisplay: "exceptZero" });
+const number = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 4 });
+const percent = new Intl.NumberFormat("en-GB", { style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero" });
+const formatDate = (d) => (d ? new Date(d + "T12:00").toLocaleDateString("en-GB") : "undated");
+const asText = (n) => String(n);
 const local = new Date();
-const aujourdhui = new Date(local - local.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-const COULEURS = { "Épargne": "var(--s1)", "Bourse": "var(--s2)", "Autres": "var(--s3)" };
-const TEINTES = { "Épargne": "--s1", "Action": "--s2", "Structuré": "--s3", "Fonds euro": "--s4", "Diversifié": "--s5", "Actif monétaire": "--s6", "Immobilier non coté": "--s6", "Obligation": "--s7", "Compte courant": "--s8", "Espèces": "--s6", "Autre": "--discret", "Participatif": "--s3", "Reste": "--grille" };
-const PERIODES = { "3 mois": 3, "6 mois": 6, "1 an": 12, "Tout": 0 };
-const rond = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-let etat, periode = "Tout";
+const today = new Date(local - local.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const COLORS = { "Savings": "var(--s1)", "Investments": "var(--s2)", "Other": "var(--s3)" };
+const TINTS = { "Savings": "--s1", "Equity": "--s2", "Structured": "--s3", "Euro fund": "--s4", "Balanced": "--s5", "Money market": "--s6", "Unlisted property": "--s6", "Bond": "--s7", "Current account": "--s8", "Cash": "--s6", "Other": "--muted", "Crowdfunding": "--s3", "Rest": "--grid" };
+const PERIODS = { "3 months": 3, "6 months": 6, "1 year": 12, "All": 0 };
+const rounded = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+let state, period = "All";
 
-function el(nom, attributs = {}, ...enfants) {
-  const svg = ["svg", "g", "rect", "line", "text", "path", "circle", "defs", "linearGradient", "stop"].includes(nom);
-  const e = svg ? document.createElementNS("http://www.w3.org/2000/svg", nom) : document.createElement(nom);
-  for (const [k, v] of Object.entries(attributs)) e.setAttribute(k, v);
-  e.append(...enfants);
+function el(name, attributes = {}, ...children) {
+  const svg = ["svg", "g", "rect", "line", "text", "path", "circle", "defs", "linearGradient", "stop"].includes(name);
+  const e = svg ? document.createElementNS("http://www.w3.org/2000/svg", name) : document.createElement(name);
+  for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, v);
+  e.append(...children);
   return e;
 }
-const somme = (liste, champ) => liste.reduce((t, x) => t + x[champ], 0);
-const tableau = (entetes, lignes) => [el("thead", {}, el("tr", {}, ...entetes.map((t) => el("th", {}, t)))), el("tbody", {}, ...lignes)];
-const sens = (v) => (v < -0.005 ? "baisse" : v > 0.005 ? "hausse" : "");
-const pastille = (contenu, classe = "") => el("span", { class: `pastille ${classe}` }, contenu);
-const gain = (g, base) => pastille(signe.format(g) + (base > 1 ? ` · ${pourcent.format(g / base)}` : ""), sens(g));
-const compte = (p) => `${p.enveloppe} · ${p.etablissement}`;
+const sum = (list, field) => list.reduce((t, x) => t + x[field], 0);
+const table = (headers, rows) => [el("thead", {}, el("tr", {}, ...headers.map((t) => el("th", {}, t)))), el("tbody", {}, ...rows)];
+const direction = (v) => (v < -0.005 ? "down" : v > 0.005 ? "up" : "");
+const pill = (content, kind = "") => el("span", { class: `pill ${kind}` }, content);
+const gain = (g, base) => pill(signed.format(g) + (base > 1 ? ` · ${percent.format(g / base)}` : ""), direction(g));
+const accountLabel = (p) => `${p.account} · ${p.institution}`;
 
-// Nature du placement, déduite de la catégorie du support ou notée sur l'avoir.
-const NATURES = { "Action": "Bourse · actions", "Obligation": "Obligations", "Diversifié": "Bourse · fonds diversifié",
-  "Fonds euro": "Fonds euros", "Structuré": "Produit structuré", "Actif monétaire": "Monétaire",
-  "Immobilier non coté": "Immobilier", "Épargne": "Épargne réglementée" };
-const nature = (p) => NATURES[p.categorie] || p.categorie;
-const natureAvoir = (a) => (["Compte courant", "Espèces"].includes(a.enveloppe) ? "Liquidités" : a.nature || "Non précisé");
-const initiales = (nom) => nom.replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean).slice(0, 2).map((m) => m[0]).join("").toUpperCase();
-const titre = (nom, sous, teinte) => el("div", { class: "titre" },
-  el("span", { class: "jeton", style: `--teinte: var(${teinte || "--s8"})` }, initiales(nom)),
-  el("div", {}, nom, el("small", {}, sous)));
+// Kind of investment, from the asset category or noted on the holding.
+const KINDS = { "Equity": "Listed equities", "Bond": "Bonds", "Balanced": "Balanced funds",
+  "Euro fund": "Euro funds", "Structured": "Structured product", "Money market": "Money market",
+  "Unlisted property": "Property", "Savings": "Savings accounts" };
+const nature = (p) => KINDS[p.category] || p.category;
+const holdingKind = (a) => (["Current account", "Cash"].includes(a.account) ? "Cash" : a.nature || "Unspecified");
+const initials = (name) => name.replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean).slice(0, 2).map((m) => m[0]).join("").toUpperCase();
+const heading = (name, subtitle, tint) => el("div", { class: "heading" },
+  el("span", { class: "token", style: `--tint: var(${tint || "--s8"})` }, initials(name)),
+  el("div", {}, name, el("small", {}, subtitle)));
 
-function placerBulle(e, contenu) {
-  const b = $("#bulle");
-  b.textContent = contenu;
+function showTooltip(e, content) {
+  const b = $("#tooltip");
+  b.textContent = content;
   b.style.display = "block";
   b.style.left = Math.min(e.clientX + 14, innerWidth - b.offsetWidth - 8) + "px";
   b.style.top = Math.max(8, e.clientY - b.offsetHeight - 12) + "px";
 }
-const cacherBulle = () => ($("#bulle").style.display = "none");
+const hideTooltip = () => ($("#tooltip").style.display = "none");
 
-function legende(ou, series) {
-  $(ou).replaceChildren(...series.map((s) => el("span", {}, el("span", { class: "puce", style: `background:${s.couleur}` }), s.nom)));
+function legend(target, series) {
+  $(target).replaceChildren(...series.map((s) => el("span", {}, el("span", { class: "dot", style: `background:${s.color}` }), s.name)));
 }
 
-// Courbes (empile = false) ou aires empilées, avec une abscisse proportionnelle au temps.
-function graphique(ou, dates, series, empile) {
-  if (dates.length < 2) return $(ou).replaceChildren(el("p", { class: "discret" }, "La courbe apparaît à partir de deux dates."));
-  const L = 1000, H = empile ? 270 : 220, g = 52, d = 4, bas = H - 24, haut = 8;
+// Lines (stacked = false) or stacked areas, with a time-proportional x axis.
+function chart(target, dates, series, stacked) {
+  if (dates.length < 2) return $(target).replaceChildren(el("p", { class: "muted" }, "The curve appears once there are two dates."));
+  const L = 1000, H = stacked ? 270 : 220, g = 52, d = 4, bottom = H - 24, top = 8;
   const t = dates.map((x) => +new Date(x + "T12:00"));
   const x = (i) => g + ((t[i] - t[0]) / (t.at(-1) - t[0])) * (L - g - d);
-  const cumul = dates.map(() => 0);
+  const running = dates.map(() => 0);
   const traces = series.map((s) => {
-    const dessous = [...cumul];
-    const dessus = s.valeurs.map((v, i) => (empile ? (cumul[i] += v) : v));
-    return { ...s, dessous, dessus };
+    const lower = [...running];
+    const upper = s.values.map((v, i) => (stacked ? (running[i] += v) : v));
+    return { ...s, lower, upper };
   });
-  const max = Math.max(1, ...traces.flatMap((s) => s.dessus));
-  const puissance = 10 ** Math.floor(Math.log10(max / 4));
-  const pas = [1, 2, 2.5, 5, 10].map((k) => k * puissance).find((p) => p * 4 >= max);
-  const y = (v) => bas - (v / (pas * 4)) * (bas - haut);
-  const court = new Intl.NumberFormat("fr-FR", { notation: "compact", maximumFractionDigits: 1 });
-  const svg = el("svg", { class: "graph", viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": series.map((s) => s.nom).join(", ") });
+  const max = Math.max(1, ...traces.flatMap((s) => s.upper));
+  const power = 10 ** Math.floor(Math.log10(max / 4));
+  const step = [1, 2, 2.5, 5, 10].map((k) => k * power).find((p) => p * 4 >= max);
+  const y = (v) => bottom - (v / (step * 4)) * (bottom - top);
+  const compact = new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 });
+  const svg = el("svg", { class: "graph", viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": series.map((s) => s.name).join(", ") });
   for (let i = 0; i <= 4; i++)
-    svg.append(el("line", { x1: g, x2: L - d, y1: y(i * pas), y2: y(i * pas), stroke: "var(--grille)" }),
-      el("text", { x: 0, y: y(i * pas) + 4 }, court.format(i * pas) + " €"));
-  const ligne = (v) => v.map((n, i) => `${i ? "L" : "M"}${x(i)},${y(n)}`).join("");
-  traces.forEach((s, rang) => {
-    const id = `degrade-${ou.slice(1)}-${rang}`;
-    const degrade = (haute, basse) => el("defs", {}, el("linearGradient", { id, x1: 0, x2: 0, y1: 0, y2: 1 },
-      el("stop", { offset: 0, "stop-opacity": haute, style: `stop-color:${s.couleur}` }),
-      el("stop", { offset: 1, "stop-opacity": basse, style: `stop-color:${s.couleur}` })));
-    if (empile) {
-      const retour = s.dessous.map((n, i) => `L${x(i)},${y(n)}`).reverse().join("");
-      svg.append(degrade(0.5, 0.18), el("path", { d: ligne(s.dessus) + retour + "Z", fill: `url(#${id})` }));
-    } else if (rang === 0) {
-      svg.append(degrade(0.22, 0), el("path", { d: `${ligne(s.dessus)}L${x(dates.length - 1)},${bas}L${x(0)},${bas}Z`, fill: `url(#${id})` }));
+    svg.append(el("line", { x1: g, x2: L - d, y1: y(i * step), y2: y(i * step), stroke: "var(--grid)" }),
+      el("text", { x: 0, y: y(i * step) + 4 }, compact.format(i * step) + " €"));
+  const row = (v) => v.map((n, i) => `${i ? "L" : "M"}${x(i)},${y(n)}`).join("");
+  traces.forEach((s, rank) => {
+    const id = `gradient-${target.slice(1)}-${rank}`;
+    const gradient = (fromOpacity, toOpacity) => el("defs", {}, el("linearGradient", { id, x1: 0, x2: 0, y1: 0, y2: 1 },
+      el("stop", { offset: 0, "stop-opacity": fromOpacity, style: `stop-color:${s.color}` }),
+      el("stop", { offset: 1, "stop-opacity": toOpacity, style: `stop-color:${s.color}` })));
+    if (stacked) {
+      const backPath = s.lower.map((n, i) => `L${x(i)},${y(n)}`).reverse().join("");
+      svg.append(gradient(0.5, 0.18), el("path", { d: row(s.upper) + backPath + "Z", fill: `url(#${id})` }));
+    } else if (rank === 0) {
+      svg.append(gradient(0.22, 0), el("path", { d: `${row(s.upper)}L${x(dates.length - 1)},${bottom}L${x(0)},${bottom}Z`, fill: `url(#${id})` }));
     }
-    svg.append(el("path", { d: ligne(s.dessus), fill: "none", stroke: s.couleur, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    svg.append(el("path", { d: row(s.upper), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
   });
   for (const i of new Set([0, 0.25, 0.5, 0.75, 1].map((k) => Math.round(k * (dates.length - 1)))))
     svg.append(el("text", { x: x(i), y: H - 4, "text-anchor": i === 0 ? "start" : i === dates.length - 1 ? "end" : "middle" },
-      new Date(t[i]).toLocaleDateString("fr-FR", { month: "short", year: "2-digit" })));
-  const repere = el("line", { y1: haut, y2: bas, stroke: "var(--discret)", "stroke-dasharray": "3 3", visibility: "hidden" });
-  const zone = el("rect", { x: g, y: haut, width: L - g - d, height: bas - haut, fill: "transparent" });
+      new Date(t[i]).toLocaleDateString("en-GB", { month: "short", year: "2-digit" })));
+  const guide = el("line", { y1: top, y2: bottom, stroke: "var(--muted)", "stroke-dasharray": "3 3", visibility: "hidden" });
+  const zone = el("rect", { x: g, y: top, width: L - g - d, height: bottom - top, fill: "transparent" });
   zone.addEventListener("pointermove", (e) => {
-    const cadre = svg.getBoundingClientRect(), vise = ((e.clientX - cadre.left) / cadre.width) * L;
-    const i = dates.reduce((m, _, k) => (Math.abs(x(k) - vise) < Math.abs(x(m) - vise) ? k : m), 0);
-    repere.setAttribute("x1", x(i)); repere.setAttribute("x2", x(i)); repere.setAttribute("visibility", "visible");
-    const lignes = series.map((s) => `${s.nom} : ${euros.format(s.valeurs[i])}`);
-    if (empile) lignes.push(`Total : ${euros.format(cumul[i])}`);
-    placerBulle(e, [jour(dates[i]), ...lignes].join("\n"));
+    const frame = svg.getBoundingClientRect(), pointer = ((e.clientX - frame.left) / frame.width) * L;
+    const i = dates.reduce((m, _, k) => (Math.abs(x(k) - pointer) < Math.abs(x(m) - pointer) ? k : m), 0);
+    guide.setAttribute("x1", x(i)); guide.setAttribute("x2", x(i)); guide.setAttribute("visibility", "visible");
+    const rows = series.map((s) => `${s.name}: ${euros.format(s.values[i])}`);
+    if (stacked) rows.push(`Total: ${euros.format(running[i])}`);
+    showTooltip(e, [formatDate(dates[i]), ...rows].join("\n"));
   });
-  zone.addEventListener("pointerleave", () => { cacherBulle(); repere.setAttribute("visibility", "hidden"); });
-  svg.append(repere, zone);
-  $(ou).replaceChildren(svg);
+  zone.addEventListener("pointerleave", () => { hideTooltip(); guide.setAttribute("visibility", "hidden"); });
+  svg.append(guide, zone);
+  $(target).replaceChildren(svg);
 }
 
-const trier = (groupes) => Object.entries(groupes).filter(([, v]) => v > 0.5).sort((a, b) => b[1] - a[1]);
-function grouper(liste, cle) {
+const ranked = (groups) => Object.entries(groups).filter(([, v]) => v > 0.5).sort((a, b) => b[1] - a[1]);
+function sumBy(list, key) {
   const r = {};
-  for (const x of liste) r[cle(x)] = (r[cle(x)] || 0) + x.valeur;
+  for (const x of list) r[key(x)] = (r[key(x)] || 0) + x.value;
   return r;
 }
 
-function anneau(ou, groupes) {
-  let lignes = trier(groupes);
-  if (lignes.length > 7) lignes = [...lignes.slice(0, 6), ["Reste", lignes.slice(6).reduce((t, [, v]) => t + v, 0)]];
-  const total = lignes.reduce((t, [, v]) => t + v, 0);
-  const R = 70, tour = 2 * Math.PI * R;
-  const svg = el("svg", { viewBox: "0 0 170 170", role: "img", "aria-label": "Répartition par catégorie" });
-  let debut = 0;
-  lignes.forEach(([nom, v], i) => {
-    const long = (v / total) * tour;
-    const arc = el("circle", { cx: 85, cy: 85, r: R, fill: "none", stroke: `var(${TEINTES[nom] || "--discret"})`, "stroke-width": 22,
-      "stroke-dasharray": `${Math.max(0.5, long - 2)} ${tour}`, "stroke-dashoffset": -debut, transform: "rotate(-90 85 85)" });
-    arc.addEventListener("pointermove", (e) => placerBulle(e, `${nom} : ${euros.format(v)}`));
-    arc.addEventListener("pointerleave", cacherBulle);
+function donut(target, groups) {
+  let rows = ranked(groups);
+  if (rows.length > 7) rows = [...rows.slice(0, 6), ["Rest", rows.slice(6).reduce((t, [, v]) => t + v, 0)]];
+  const total = rows.reduce((t, [, v]) => t + v, 0);
+  const R = 70, circle = 2 * Math.PI * R;
+  const svg = el("svg", { viewBox: "0 0 170 170", role: "img", "aria-label": "Breakdown by category" });
+  let start = 0;
+  rows.forEach(([name, v], i) => {
+    const length = (v / total) * circle;
+    const arc = el("circle", { cx: 85, cy: 85, r: R, fill: "none", stroke: `var(${TINTS[name] || "--muted"})`, "stroke-width": 22,
+      "stroke-dasharray": `${Math.max(0.5, length - 2)} ${circle}`, "stroke-dashoffset": -start, transform: "rotate(-90 85 85)" });
+    arc.addEventListener("pointermove", (e) => showTooltip(e, `${name}: ${euros.format(v)}`));
+    arc.addEventListener("pointerleave", hideTooltip);
     svg.append(arc);
-    debut += long;
+    start += length;
   });
-  $(ou).replaceChildren(el("div", { class: "anneau" }, svg, el("div", {}, ...lignes.map(([nom, v], i) =>
-    el("div", { class: "ligne-legende" }, el("span", { class: "puce", style: `background:var(${TEINTES[nom] || "--discret"})` }), el("span", {}, nom),
+  $(target).replaceChildren(el("div", { class: "donut" }, svg, el("div", {}, ...rows.map(([name, v], i) =>
+    el("div", { class: "row-legend" }, el("span", { class: "dot", style: `background:var(${TINTS[name] || "--muted"})` }), el("span", {}, name),
       el("b", {}, `${Math.round((100 * v) / total)} %`))))));
 }
 
-function barres(ou, groupes) {
-  const lignes = trier(groupes);
-  $(ou).replaceChildren(...lignes.map(([nom, v]) => el("div", { class: "barre" },
-    el("div", {}, el("span", {}, nom), el("b", {}, rond.format(v))),
-    el("div", { class: "piste" }, el("div", { style: `width:${(100 * v) / lignes[0][1]}%` })))));
+function bars(target, groups) {
+  const rows = ranked(groups);
+  $(target).replaceChildren(...rows.map(([name, v]) => el("div", { class: "bar" },
+    el("div", {}, el("span", {}, name), el("b", {}, rounded.format(v))),
+    el("div", { class: "track" }, el("div", { style: `width:${(100 * v) / rows[0][1]}%` })))));
 }
 
-function courbes() {
-  const h = etat.historique, toutes = [...new Set(h.map((x) => x.date))].sort();
-  let depuis = 0;
-  if (PERIODES[periode] && toutes.length) {
-    const limite = new Date(toutes.at(-1) + "T12:00");
-    limite.setMonth(limite.getMonth() - PERIODES[periode]);
-    depuis = Math.max(0, toutes.findIndex((d) => new Date(d + "T12:00") >= limite));
+function drawCharts() {
+  const h = state.history, allDates = [...new Set(h.map((x) => x.date))].sort();
+  let from = 0;
+  if (PERIODS[period] && allDates.length) {
+    const limit = new Date(allDates.at(-1) + "T12:00");
+    limit.setMonth(limit.getMonth() - PERIODS[period]);
+    from = Math.max(0, allDates.findIndex((d) => new Date(d + "T12:00") >= limit));
   }
-  const dates = toutes.slice(depuis);
-  // Une date sans relevé pour une classe reprend la dernière valeur connue.
-  const serie = (classe, champ) => {
-    let dernier = 0;
-    return toutes.map((d) => (dernier = h.find((x) => x.date === d && x.classe === classe)?.[champ] ?? dernier)).slice(depuis);
+  const dates = allDates.slice(from);
+  // A date without a record for a class carries the last known value.
+  const seriesOf = (asset_class, field) => {
+    let last = 0;
+    return allDates.map((d) => (last = h.find((x) => x.date === d && x.asset_class === asset_class)?.[field] ?? last)).slice(from);
   };
-  const classes = ["Épargne", "Bourse", "Autres"].map((c) => ({ nom: c, couleur: COULEURS[c], valeurs: serie(c, "valeur") }));
-  legende("#leg-classes", classes);
-  graphique("#graph-classes", dates, classes, true);
-  const suivi = [{ nom: "Valeur", couleur: "var(--s2)", valeurs: serie("Bourse", "valeur") }, { nom: "Investi", couleur: "var(--s1)", valeurs: serie("Bourse", "investi") }];
-  legende("#leg-bourse", suivi);
-  graphique("#graph-bourse", dates, suivi, false);
+  const classSeries = ["Savings", "Investments", "Other"].map((c) => ({ name: c, color: COLORS[c], values: seriesOf(c, "value") }));
+  legend("#leg-classes", classSeries);
+  chart("#graph-classes", dates, classSeries, true);
+  const tracking = [{ name: "Value", color: "var(--s2)", values: seriesOf("Investments", "value") }, { name: "Invested", color: "var(--s1)", values: seriesOf("Investments", "invested") }];
+  legend("#leg-listed", tracking);
+  chart("#graph-listed", dates, tracking, false);
 
-  const fin = classes.reduce((t, c) => t + (c.valeurs.at(-1) || 0), 0);
-  const debut = classes.reduce((t, c) => t + (c.valeurs[0] || 0), 0);
+  const end = classSeries.reduce((t, c) => t + (c.values.at(-1) || 0), 0);
+  const start = classSeries.reduce((t, c) => t + (c.values[0] || 0), 0);
   $("#variation").replaceChildren(...(dates.length > 1 ? [
-    pastille(signe.format(fin - debut), sens(fin - debut)),
-    el("span", { class: "discret petit" }, `  depuis le ${jour(dates[0])}, versements compris, hors liquidités`)] : []));
-  $("#periodes").replaceChildren(...Object.keys(PERIODES).map((nom) => {
-    const b = el("button", { type: "button", "aria-pressed": nom === periode }, nom);
-    b.addEventListener("click", () => { periode = nom; courbes(); });
+    pill(signed.format(end - start), direction(end - start)),
+    el("span", { class: "muted small" }, `  since ${formatDate(dates[0])}, contributions included, cash excluded`)] : []));
+  $("#periods").replaceChildren(...Object.keys(PERIODS).map((name) => {
+    const b = el("button", { type: "button", "aria-pressed": name === period }, name);
+    b.addEventListener("click", () => { period = name; drawCharts(); });
     return b;
   }));
 }
 
-function ensemble() {
-  const t = etat.totaux;
-  $("#total").textContent = euros.format(Object.values(t).reduce((s, x) => s + x.valeur, 0));
-  const tuile = (nom, classe, detail) => el("section", {},
-    el("div", { class: "discret" }, el("span", { class: "puce", style: `background:${COULEURS[classe]}` }), nom),
-    el("div", { class: "chiffre" }, euros.format(t[classe].valeur)), detail);
-  const epargne = etat.positions.filter((p) => p.classe === "Épargne");
-  const interets = somme(epargne, "valeur") - somme(epargne, "investi");
-  const bourse = t.Bourse.valeur - t.Bourse.investi;
-  $("#tuiles").replaceChildren(
-    tuile("Épargne", "Épargne", pastille(`${signe.format(interets)} d'intérêts`, sens(interets))),
-    tuile("Bourse", "Bourse", el("div", {}, gain(bourse, t.Bourse.investi), el("span", { class: "discret petit" }, `  frais ${euros.format(t.Bourse.frais)}`))),
-    tuile("Compte courant et autres", "Autres", pastille("saisi à la main")));
-  courbes();
-  const tout = [...etat.positions, ...etat.avoirs.map((a) => ({ ...a, categorie: ["Compte courant", "Espèces"].includes(a.enveloppe) ? a.enveloppe : "Participatif", etablissement: "" }))];
-  anneau("#par-categorie", grouper(tout, (p) => p.categorie));
-  barres("#par-enveloppe", grouper(tout, (p) => (p.etablissement ? compte(p) : p.enveloppe)));
+function overview() {
+  const t = state.totals;
+  $("#total").textContent = euros.format(Object.values(t).reduce((s, x) => s + x.value, 0));
+  const tile = (name, asset_class, detail) => el("section", {},
+    el("div", { class: "muted" }, el("span", { class: "dot", style: `background:${COLORS[asset_class]}` }), name),
+    el("div", { class: "figure" }, euros.format(t[asset_class].value)), detail);
+  const savings = state.positions.filter((p) => p.asset_class === "Savings");
+  const interest = sum(savings, "value") - sum(savings, "invested");
+  const listed = t.Investments.value - t.Investments.invested;
+  $("#tiles").replaceChildren(
+    tile("Savings", "Savings", pill(`${signed.format(interest)} interest`, direction(interest))),
+    tile("Investments", "Investments", el("div", {}, gain(listed, t.Investments.invested), el("span", { class: "muted small" }, `  fees ${euros.format(t.Investments.fees)}`))),
+    tile("Current account and other", "Other", pill("entered by hand")));
+  drawCharts();
+  const all = [...state.positions, ...state.holdings.map((a) => ({ ...a, category: ["Current account", "Cash"].includes(a.account) ? a.account : "Crowdfunding", institution: "" }))];
+  donut("#by-category", sumBy(all, (p) => p.category));
+  bars("#by-account", sumBy(all, (p) => (p.institution ? accountLabel(p) : p.account)));
 }
 
-function supports() {
-  const total = Object.values(etat.totaux).reduce((s, x) => s + x.valeur, 0);
-  const poids = (v) => `${nombre.format(Math.round((1000 * v) / total) / 10)} %`;
-  $("#positions").replaceChildren(...Object.entries(Object.groupBy(positionsRetenues("f-comptes"), compte)).map(([nom, ps]) => {
-    const investi = somme(ps, "investi"), valeur = somme(ps, "valeur");
-    const lignes = [...ps].sort((a, b) => b.valeur - a.valeur).map((p) => el("tr", {},
-      el("td", {}, titre(p.support || p.enveloppe, nature(p), TEINTES[p.categorie])),
-      el("td", {}, p.parts === null ? "" : nombre.format(p.parts)),
-      el("td", {}, p.prix === null ? "" : euros.format(p.prix), p.prix === null ? "" : el("div", { class: "discret petit" }, p.date_prix ? jour(p.date_prix) : "cours non daté")),
-      el("td", {}, euros.format(p.investi)), el("td", {}, p.frais ? euros.format(p.frais) : "–"), el("td", {}, el("b", {}, euros.format(p.valeur))),
-      el("td", {}, gain(p.valeur - p.investi, p.investi)), el("td", { class: "discret" }, poids(p.valeur))));
+function assets() {
+  const total = Object.values(state.totals).reduce((s, x) => s + x.value, 0);
+  const weight = (v) => `${number.format(Math.round((1000 * v) / total) / 10)} %`;
+  $("#positions").replaceChildren(...Object.entries(Object.groupBy(shownPositions("f-accounts"), accountLabel)).map(([name, ps]) => {
+    const invested = sum(ps, "invested"), value = sum(ps, "value");
+    const rows = [...ps].sort((a, b) => b.value - a.value).map((p) => el("tr", {},
+      el("td", {}, heading(p.asset || p.account, nature(p), TINTS[p.category])),
+      el("td", {}, p.units === null ? "" : number.format(p.units)),
+      el("td", {}, p.price === null ? "" : euros.format(p.price), p.price === null ? "" : el("div", { class: "muted small" }, p.price_date ? formatDate(p.price_date) : "undated price")),
+      el("td", {}, euros.format(p.invested)), el("td", {}, p.fees ? euros.format(p.fees) : "–"), el("td", {}, el("b", {}, euros.format(p.value))),
+      el("td", {}, gain(p.value - p.invested, p.invested)), el("td", { class: "muted" }, weight(p.value))));
     return el("section", {},
-      el("div", { class: "entete" },
-        el("div", {}, el("h2", {}, nom), el("span", { class: "discret petit" }, `${poids(valeur)} du patrimoine · frais ${euros.format(somme(ps, "frais"))}`)),
-        el("div", { style: "text-align: right" }, el("div", { class: "chiffre", style: "margin: 0 0 4px" }, euros.format(valeur)), gain(valeur - investi, investi))),
-      el("div", { class: "defile" }, el("table", {}, ...tableau(["Support", "Parts", "Cours", "Investi", "Frais", "Valeur", "Gain", "Poids"], lignes))));
+      el("div", { class: "header" },
+        el("div", {}, el("h2", {}, name), el("span", { class: "muted small" }, `${weight(value)} of net worth · fees ${euros.format(sum(ps, "fees"))}`)),
+        el("div", { style: "text-align: right" }, el("div", { class: "figure", style: "margin: 0 0 4px" }, euros.format(value)), gain(value - invested, invested))),
+      el("div", { class: "scroll" }, el("table", {}, ...table(["Asset", "Units", "Price", "Invested", "Fees", "Value", "Gain", "Weight"], rows))));
   }));
-  const lignesAvoirs = Object.entries(Object.groupBy(avoirsRetenus("f-comptes"), (a) => a.enveloppe))
-    .sort(([, x], [, y]) => somme(y, "valeur") - somme(x, "valeur"))
-    .flatMap(([plateforme, as]) => [
-      el("tr", {}, el("td", {}, el("b", {}, plateforme)), el("td"), el("td", {}, el("b", {}, euros.format(somme(as, "investi")))),
-        el("td", {}, el("b", {}, euros.format(somme(as, "frais")))), el("td", {}, el("b", {}, euros.format(somme(as, "valeur")))), el("td")),
+  const holdingRows = Object.entries(Object.groupBy(shownHoldings("f-accounts"), (a) => a.account))
+    .sort(([, x], [, y]) => sum(y, "value") - sum(x, "value"))
+    .flatMap(([platform, as]) => [
+      el("tr", {}, el("td", {}, el("b", {}, platform)), el("td"), el("td", {}, el("b", {}, euros.format(sum(as, "invested")))),
+        el("td", {}, el("b", {}, euros.format(sum(as, "fees")))), el("td", {}, el("b", {}, euros.format(sum(as, "value")))), el("td")),
       ...as.map((a) => el("tr", {},
-        el("td", {}, titre(a.nom, natureAvoir(a), "--s3")), el("td", { class: "discret" }, a.date_achat ? jour(a.date_achat) : "–"), el("td", {}, euros.format(a.investi)), el("td", {}, euros.format(a.frais)),
-        el("td", {}, euros.format(a.valeur)), el("td", { class: "discret" }, a.date_achat ? "–" : jour(a.date_valeur))))]);
-  $("#avoirs").replaceChildren(...tableau(["Plateforme et nom", "Investi le", "Achat", "Frais", "Valeur", "Mis à jour"], lignesAvoirs));
+        el("td", {}, heading(a.name, holdingKind(a), "--s3")), el("td", { class: "muted" }, a.purchase_date ? formatDate(a.purchase_date) : "–"), el("td", {}, euros.format(a.invested)), el("td", {}, euros.format(a.fees)),
+        el("td", {}, euros.format(a.value)), el("td", { class: "muted" }, a.purchase_date ? "–" : formatDate(a.value_date))))]);
+  $("#holdings").replaceChildren(...table(["Platform and name", "Invested on", "Cost", "Fees", "Value", "Updated"], holdingRows));
 }
 
-// Frais rapportés au total des achats, pas à l'investi net que les ventes réduisent.
-function totalParSupport() {
-  const achats = {};
-  const retenues = positionsRetenues("f-support").filter((p) => p.classe === "Bourse");
-  const gardes = new Set(retenues.map((p) => `${compte(p)}|${p.support}`));
-  for (const o of etat.operations) if (o.montant > 0 && gardes.has(`${compte(o)}|${o.support}`)) achats[o.support] = (achats[o.support] || 0) + o.montant;
-  const groupes = Object.entries(Object.groupBy(retenues, (p) => p.support))
-    .map(([nom, ps]) => ({ nom, categorie: ps[0].categorie, comptes: ps.map((p) => p.enveloppe).join(" + "),
-      parts: somme(ps, "parts"), investi: somme(ps, "investi"), frais: somme(ps, "frais"), valeur: somme(ps, "valeur") }))
-    .sort((a, b) => b.valeur - a.valeur);
-  const taux = (frais, base) => (base > 0 ? pourcent.format(frais / base).replace("+", "") : "–");
-  const chiffres = (g, base) => [el("td", {}, euros.format(g.investi)), el("td", {}, euros.format(g.frais)),
-    el("td", { class: "discret" }, taux(g.frais, base)), el("td", {}, el("b", {}, euros.format(g.valeur))),
-    el("td", {}, gain(g.valeur - g.investi, g.investi))];
-  const lignes = groupes.map((g) => el("tr", {}, el("td", {}, titre(g.nom, `${nature(g)} · ${g.comptes}`, TEINTES[g.categorie])),
-    el("td", {}, nombre.format(g.parts)), ...chiffres(g, achats[g.nom])));
-  const tout = { investi: somme(groupes, "investi"), frais: somme(groupes, "frais"), valeur: somme(groupes, "valeur") };
-  lignes.push(el("tr", {}, el("td", {}, el("b", {}, filtre("f-support") ? "Total affiché" : "Total bourse")), el("td"), ...chiffres(tout, Object.values(achats).reduce((t, v) => t + v, 0))));
-  $("#par-support").replaceChildren(...tableau(["Support", "Parts", "Investi", "Frais", "Frais / achats", "Valeur", "Gain"], lignes));
+// Fees over total buys, not over the net invested amount that sales reduce.
+function totalByAsset() {
+  const buys = {};
+  const kept = shownPositions("f-asset").filter((p) => p.asset_class === "Investments");
+  const keys = new Set(kept.map((p) => `${accountLabel(p)}|${p.asset}`));
+  for (const o of state.operations) if (o.amount > 0 && keys.has(`${accountLabel(o)}|${o.asset}`)) buys[o.asset] = (buys[o.asset] || 0) + o.amount;
+  const groups = Object.entries(Object.groupBy(kept, (p) => p.asset))
+    .map(([name, ps]) => ({ name, category: ps[0].category, accounts: ps.map((p) => p.account).join(" + "),
+      units: sum(ps, "units"), invested: sum(ps, "invested"), fees: sum(ps, "fees"), value: sum(ps, "value") }))
+    .sort((a, b) => b.value - a.value);
+  const rate = (fees, base) => (base > 0 ? percent.format(fees / base).replace("+", "") : "–");
+  const cells = (g, base) => [el("td", {}, euros.format(g.invested)), el("td", {}, euros.format(g.fees)),
+    el("td", { class: "muted" }, rate(g.fees, base)), el("td", {}, el("b", {}, euros.format(g.value))),
+    el("td", {}, gain(g.value - g.invested, g.invested))];
+  const rows = groups.map((g) => el("tr", {}, el("td", {}, heading(g.name, `${nature(g)} · ${g.accounts}`, TINTS[g.category])),
+    el("td", {}, number.format(g.units)), ...cells(g, buys[g.name])));
+  const all = { invested: sum(groups, "invested"), fees: sum(groups, "fees"), value: sum(groups, "value") };
+  rows.push(el("tr", {}, el("td", {}, el("b", {}, isFiltered("f-asset") ? "Shown total" : "Total investments")), el("td"), ...cells(all, Object.values(buys).reduce((t, v) => t + v, 0))));
+  $("#by-asset").replaceChildren(...table(["Asset", "Units", "Invested", "Fees", "Fees / buys", "Value", "Gain"], rows));
 }
 
-function totalParCompte() {
-  const comptes = Object.entries(Object.groupBy(positionsRetenues("f-comptes"), compte))
-    .map(([nom, ps]) => ({ nom, investi: somme(ps, "investi"), frais: somme(ps, "frais"), valeur: somme(ps, "valeur") }))
-    .sort((a, b) => b.valeur - a.valeur);
-  const ligne = (nom, c) => el("tr", {}, el("td", {}, el("b", {}, nom)), el("td", {}, euros.format(c.investi)),
-    el("td", {}, c.frais ? euros.format(c.frais) : "–"),
-    el("td", { class: "discret" }, c.frais && c.investi > 0 ? pourcent.format(c.frais / c.investi).replace("+", "") : "–"),
-    el("td", {}, el("b", {}, euros.format(c.valeur))), el("td", {}, gain(c.valeur - c.investi, c.investi)));
-  const tout = { investi: somme(comptes, "investi"), frais: somme(comptes, "frais"), valeur: somme(comptes, "valeur") };
-  // Les avoirs saisis à la main, par plateforme, pour retomber sur le total de la vue d'ensemble.
-  const plateformes = Object.entries(Object.groupBy(avoirsRetenus("f-comptes"), (a) => a.enveloppe))
-    .map(([nom, as]) => ({ nom, investi: somme(as, "investi"), frais: somme(as, "frais"), valeur: somme(as, "valeur") }))
-    .sort((a, b) => b.valeur - a.valeur);
-  const complet = [...comptes, ...plateformes];
-  const patrimoine = { investi: somme(complet, "investi"), frais: somme(complet, "frais"), valeur: somme(complet, "valeur") };
-  $("#par-compte").replaceChildren(...tableau(["Compte", "Investi", "Frais", "Frais / investi", "Valeur", "Gain"],
-    [...comptes.map((c) => ligne(c.nom, c)), ...(comptes.length && plateformes.length ? [ligne("Total des comptes", tout)] : []),
-      ...plateformes.map((c) => ligne(c.nom, c)), ligne(filtre("f-comptes") ? "Total affiché" : "Total patrimoine", patrimoine)]));
+function totalByAccount() {
+  const accounts = Object.entries(Object.groupBy(shownPositions("f-accounts"), accountLabel))
+    .map(([name, ps]) => ({ name, invested: sum(ps, "invested"), fees: sum(ps, "fees"), value: sum(ps, "value") }))
+    .sort((a, b) => b.value - a.value);
+  const row = (name, c) => el("tr", {}, el("td", {}, el("b", {}, name)), el("td", {}, euros.format(c.invested)),
+    el("td", {}, c.fees ? euros.format(c.fees) : "–"),
+    el("td", { class: "muted" }, c.fees && c.invested > 0 ? percent.format(c.fees / c.invested).replace("+", "") : "–"),
+    el("td", {}, el("b", {}, euros.format(c.value))), el("td", {}, gain(c.value - c.invested, c.invested)));
+  const all = { invested: sum(accounts, "invested"), fees: sum(accounts, "fees"), value: sum(accounts, "value") };
+  // Hand-entered holdings by platform, so the total matches the overview.
+  const platforms = Object.entries(Object.groupBy(shownHoldings("f-accounts"), (a) => a.account))
+    .map(([name, as]) => ({ name, invested: sum(as, "invested"), fees: sum(as, "fees"), value: sum(as, "value") }))
+    .sort((a, b) => b.value - a.value);
+  const everything = [...accounts, ...platforms];
+  const netWorth = { invested: sum(everything, "invested"), fees: sum(everything, "fees"), value: sum(everything, "value") };
+  $("#account-totals").replaceChildren(...table(["Account", "Invested", "Fees", "Fees / invested", "Value", "Gain"],
+    [...accounts.map((c) => row(c.name, c)), ...(accounts.length && platforms.length ? [row("All accounts", all)] : []),
+      ...platforms.map((c) => row(c.name, c)), row(isFiltered("f-accounts") ? "Shown total" : "Total net worth", netWorth)]));
 }
 
-function totalParNature() {
-  const lignes = [...positionsRetenues("f-comptes").map((p) => ({ nature: nature(p), valeur: p.valeur })),
-    ...avoirsRetenus("f-comptes").map((a) => ({ nature: natureAvoir(a), valeur: a.valeur }))];
-  const total = somme(lignes, "valeur");
-  const groupes = Object.entries(Object.groupBy(lignes, (l) => l.nature))
-    .map(([nom, ls]) => ({ nom, valeur: somme(ls, "valeur") }))
-    .filter((g) => g.valeur > 0).sort((a, b) => b.valeur - a.valeur);
-  $("#par-nature").replaceChildren(...tableau(["Nature", "Valeur", "Poids"], groupes.map((g) => el("tr", {},
-    el("td", {}, el("b", {}, g.nom)), el("td", {}, euros.format(g.valeur)),
-    el("td", { class: "discret" }, pourcent.format(g.valeur / total).replace("+", ""))))));
+function totalByKind() {
+  const rows = [...shownPositions("f-accounts").map((p) => ({ nature: nature(p), value: p.value })),
+    ...shownHoldings("f-accounts").map((a) => ({ nature: holdingKind(a), value: a.value }))];
+  const total = sum(rows, "value");
+  const groups = Object.entries(Object.groupBy(rows, (l) => l.nature))
+    .map(([name, ls]) => ({ name, value: sum(ls, "value") }))
+    .filter((g) => g.value > 0).sort((a, b) => b.value - a.value);
+  $("#by-nature").replaceChildren(...table(["Kind", "Value", "Weight"], groups.map((g) => el("tr", {},
+    el("td", {}, el("b", {}, g.name)), el("td", {}, euros.format(g.value)),
+    el("td", { class: "muted" }, percent.format(g.value / total).replace("+", ""))))));
 }
 
-const simple = (t) => String(t).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-const criteres = (id) => Object.fromEntries([...document.querySelectorAll(`#${id} [data-f]`)].map((c) => [c.dataset.f, c.value]));
-const filtre = (id) => Object.values(criteres(id)).some(Boolean);
+const plain = (t) => String(t).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const criteria = (id) => Object.fromEntries([...document.querySelectorAll(`#${id} [data-f]`)].map((c) => [c.dataset.f, c.value]));
+const isFiltered = (id) => Object.values(criteria(id)).some(Boolean);
 
-// Un critère vide laisse tout passer.
-function retenir(id, ligne) {
-  const c = criteres(id);
-  return Object.entries(c).every(([cle, v]) => !v || (cle === "q" ? simple(ligne.q).includes(simple(v)) : ligne[cle] === v));
+// An empty criterion lets everything through.
+function matches(id, row) {
+  const c = criteria(id);
+  return Object.entries(c).every(([key, v]) => !v || (key === "q" ? plain(row.q).includes(plain(v)) : row[key] === v));
 }
 
-const positionsRetenues = (id) => etat.positions.filter((p) => retenir(id, { q: p.support || p.enveloppe, compte: compte(p), nature: nature(p) }));
-const avoirsRetenus = (id) => etat.avoirs.filter((a) => retenir(id, { q: a.nom, compte: a.enveloppe, nature: natureAvoir(a) }));
-const operationsRetenues = () => etat.operations.filter((o) => retenir("f-journal", { q: o.support || compte(o), compte: compte(o), type: o.type, annee: o.date.slice(0, 4) }));
+const shownPositions = (id) => state.positions.filter((p) => matches(id, { q: p.asset || p.account, accountLabel: accountLabel(p), nature: nature(p) }));
+const shownHoldings = (id) => state.holdings.filter((a) => matches(id, { q: a.name, accountLabel: a.account, nature: holdingKind(a) }));
+const shownOperations = () => state.operations.filter((o) => matches("f-log", { q: o.asset || accountLabel(o), accountLabel: accountLabel(o), type: o.type, year: o.date.slice(0, 4) }));
 
-function remplirFiltres() {
-  const uniques = (valeurs) => [...new Set(valeurs)].sort((a, b) => a.localeCompare(b, "fr"));
-  const comptes = etat.positions.map(compte), natures = etat.positions.map(nature);
-  const listes = {
-    "f-support": { compte: ["Tous les comptes", etat.positions.filter((p) => p.classe === "Bourse").map(compte)],
-      nature: ["Toutes les natures", etat.positions.filter((p) => p.classe === "Bourse").map(nature)] },
-    "f-comptes": { compte: ["Tous les comptes", [...comptes, ...etat.avoirs.map((a) => a.enveloppe)]],
-      nature: ["Toutes les natures", [...natures, ...etat.avoirs.map(natureAvoir)]] },
-    "f-journal": { compte: ["Tous les comptes", etat.operations.map(compte)], type: ["Tous les types", etat.operations.map((o) => o.type)],
-      annee: ["Toutes les années", etat.operations.map((o) => o.date.slice(0, 4))] },
+function fillFilters() {
+  const unique = (values) => [...new Set(values)].sort((a, b) => a.localeCompare(b, "en"));
+  const accounts = state.positions.map(accountLabel), natures = state.positions.map(nature);
+  const lists = {
+    "f-asset": { accountLabel: ["All accounts", state.positions.filter((p) => p.asset_class === "Investments").map(accountLabel)],
+      nature: ["All kinds", state.positions.filter((p) => p.asset_class === "Investments").map(nature)] },
+    "f-accounts": { accountLabel: ["All accounts", [...accounts, ...state.holdings.map((a) => a.account)]],
+      nature: ["All kinds", [...natures, ...state.holdings.map(holdingKind)]] },
+    "f-log": { accountLabel: ["All accounts", state.operations.map(accountLabel)], type: ["All types", state.operations.map((o) => o.type)],
+      year: ["All years", state.operations.map((o) => o.date.slice(0, 4))] },
   };
-  for (const [id, champs] of Object.entries(listes)) {
-    for (const [cle, [libelle, valeurs]] of Object.entries(champs)) {
-      const choix = document.querySelector(`#${id} [data-f="${cle}"]`), garde = choix.value;
-      choix.replaceChildren(el("option", { value: "" }, libelle), ...uniques(valeurs).map((v) => el("option", { value: v }, v)));
-      choix.value = [...choix.options].some((o) => o.value === garde) ? garde : "";
+  for (const [id, fields] of Object.entries(lists)) {
+    for (const [key, [label, values]] of Object.entries(fields)) {
+      const menu = document.querySelector(`#${id} [data-f="${key}"]`), previous = menu.value;
+      menu.replaceChildren(el("option", { value: "" }, label), ...unique(values).map((v) => el("option", { value: v }, v)));
+      menu.value = [...menu.options].some((o) => o.value === previous) ? previous : "";
     }
   }
 }
 
-function filtrer() {
-  document.querySelectorAll(".filtres").forEach((f) => (f.querySelector("button").hidden = !filtre(f.id)));
-  supports(); totalParSupport(); totalParCompte(); totalParNature(); operations();
+function applyFilters() {
+  document.querySelectorAll(".filters").forEach((f) => (f.querySelector("button").hidden = !isFiltered(f.id)));
+  assets(); totalByAsset(); totalByAccount(); totalByKind(); operations();
 }
 
-document.querySelectorAll(".filtres").forEach((f) => {
-  f.addEventListener("input", filtrer);
-  f.querySelector("button").addEventListener("click", () => { f.querySelectorAll("[data-f]").forEach((c) => (c.value = "")); filtrer(); });
+document.querySelectorAll(".filters").forEach((f) => {
+  f.addEventListener("input", applyFilters);
+  f.querySelector("button").addEventListener("click", () => { f.querySelectorAll("[data-f]").forEach((c) => (c.value = "")); applyFilters(); });
 });
 
-function comptesConnus() {
-  return [...new Map(etat.positions.map((p) => [`${p.classe}|${compte(p)}`, p])).values()];
+function knownAccounts() {
+  return [...new Map(state.positions.map((p) => [`${p.asset_class}|${accountLabel(p)}`, p])).values()];
 }
 
-function formulaire() {
-  const choix = $("#compte").value;
-  const connus = comptesConnus();
-  $("#compte").replaceChildren(...connus.map((p, i) => el("option", { value: i }, compte(p))), el("option", { value: "nouveau" }, "Nouveau compte…"));
-  if (choix && [...$("#compte").options].some((o) => o.value === choix)) $("#compte").value = choix;
-  $("#liste-supports").replaceChildren(...etat.supports.map((s) => el("option", { value: s.support })));
-  $("#liste-categories").replaceChildren(...[...new Set([...Object.keys(NATURES).filter((c) => c !== "Épargne"), ...etat.supports.map((s) => s.categorie)])].map((c) => el("option", { value: c })));
-  ajuster();
+function fillForm() {
+  const menu = $("#accountLabel").value;
+  const known = knownAccounts();
+  $("#accountLabel").replaceChildren(...known.map((p, i) => el("option", { value: i }, accountLabel(p))), el("option", { value: "isNew" }, "New account…"));
+  if (menu && [...$("#accountLabel").options].some((o) => o.value === menu)) $("#accountLabel").value = menu;
+  $("#list-assets").replaceChildren(...state.assets.map((s) => el("option", { value: s.asset })));
+  $("#list-categories").replaceChildren(...[...new Set([...Object.keys(KINDS).filter((c) => c !== "Savings"), ...state.assets.map((s) => s.category)])].map((c) => el("option", { value: c })));
+  adjust();
 }
 
-function ajuster() {
-  const connu = comptesConnus()[$("#compte").value];
-  const classe = connu ? connu.classe : $("#classe").value;
+function adjust() {
+  const match = knownAccounts()[$("#accountLabel").value];
+  const asset_class = match ? match.asset_class : $("#asset_class").value;
   const type = $("#type").value;
-  $("#type").replaceChildren(...etat.types[classe].map((t) => el("option", {}, t)));
-  if (etat.types[classe].includes(type)) $("#type").value = type;
-  document.querySelectorAll(".bourse").forEach((e) => (e.hidden = classe !== "Bourse"));
-  document.querySelectorAll(".nouveau-compte").forEach((e) => (e.hidden = !!connu));
-  const nouveau = $("#support").value && !etat.supports.some((s) => s.support === $("#support").value.trim());
-  document.querySelectorAll(".nouveau-support").forEach((e) => (e.hidden = classe !== "Bourse" || !nouveau));
+  $("#type").replaceChildren(...state.types[asset_class].map((t) => el("option", {}, t)));
+  if (state.types[asset_class].includes(type)) $("#type").value = type;
+  document.querySelectorAll(".listed").forEach((e) => (e.hidden = asset_class !== "Investments"));
+  document.querySelectorAll(".new-account").forEach((e) => (e.hidden = !!match));
+  const isNew = $("#asset").value && !state.assets.some((s) => s.asset === $("#asset").value.trim());
+  document.querySelectorAll(".new-asset").forEach((e) => (e.hidden = asset_class !== "Investments" || !isNew));
 }
 
 function operations() {
-  const liste = operationsRetenues();
-  $("#nb-operations").textContent = filtre("f-journal")
-    ? `${liste.length} sur ${etat.operations.length} opérations · ${signe.format(somme(liste, "montant"))} · frais ${euros.format(somme(liste, "frais"))}`
-    : `${etat.operations.length} opérations`;
-  $("#operations").replaceChildren(...tableau(["Support ou compte", "Date", "Type", "Montant", "Parts", "Frais", ""], liste.map((o) => {
-    const suppr = el("button", { class: "lien", type: "button", title: "Supprimer", "aria-label": "Supprimer" }, "×");
-    suppr.addEventListener("click", () => {
-      if (confirm(`Supprimer « ${o.type} ${euros.format(o.montant)} » du ${jour(o.date)} ?`)) envoyer("/api/supprimer", { id: o.id }, "Opération supprimée.");
+  const list = shownOperations();
+  $("#nb-operations").textContent = isFiltered("f-log")
+    ? `${list.length} of ${state.operations.length} operations · ${signed.format(sum(list, "amount"))} · fees ${euros.format(sum(list, "fees"))}`
+    : `${state.operations.length} operations`;
+  $("#operations").replaceChildren(...table(["Asset or account", "Date", "Type", "Amount", "Units", "Fees", ""], list.map((o) => {
+    const removeButton = el("button", { class: "link", type: "button", title: "Delete", "aria-label": "Delete" }, "×");
+    removeButton.addEventListener("click", () => {
+      if (confirm(`Delete “${o.type} ${euros.format(o.amount)}” of ${formatDate(o.date)}?`)) send("/api/delete", { id: o.id }, "Operation deleted.");
     });
-    return el("tr", {}, el("td", {}, el("div", {}, o.support || compte(o)), el("div", { class: "discret petit" }, o.support ? compte(o) : "")),
-      el("td", { class: "discret" }, jour(o.date)), el("td", {}, pastille(o.type)), el("td", {}, el("b", {}, signe.format(o.montant))),
-      el("td", {}, o.parts ? nombre.format(o.parts) : ""), el("td", {}, o.frais ? euros.format(o.frais) : ""), el("td", {}, suppr));
+    return el("tr", {}, el("td", {}, el("div", {}, o.asset || accountLabel(o)), el("div", { class: "muted small" }, o.asset ? accountLabel(o) : "")),
+      el("td", { class: "muted" }, formatDate(o.date)), el("td", {}, pill(o.type)), el("td", {}, el("b", {}, signed.format(o.amount))),
+      el("td", {}, o.units ? number.format(o.units) : ""), el("td", {}, o.fees ? euros.format(o.fees) : ""), el("td", {}, removeButton));
   })));
 }
 
-function misAJour() {
-  const detenus = new Set(etat.positions.filter((p) => p.classe === "Bourse" && Math.abs(p.parts) > 0.0001).map((p) => p.support));
-  $("#table-cours").replaceChildren(...tableau(["Support", "Dernière mise à jour", "Cours (€)"],
-    etat.supports.filter((s) => detenus.has(s.support)).map((s) => el("tr", {},
-      el("td", {}, titre(s.support, s.code || "saisie manuelle", TEINTES[s.categorie])),
-      el("td", { class: "discret" }, jour(s.date_prix)),
-      el("td", {}, el("input", { inputmode: "decimal", value: texte(s.prix), "data-initial": texte(s.prix), "data-support": s.support, "aria-label": `Cours ${s.support}` }))))));
-  $("#liste-avoirs").replaceChildren(...etat.avoirs.map((a) => el("option", { value: a.nom })));
+function updateView() {
+  const held = new Set(state.positions.filter((p) => p.asset_class === "Investments" && Math.abs(p.units) > 0.0001).map((p) => p.asset));
+  $("#table-prices").replaceChildren(...table(["Asset", "Last update", "Yahoo ticker", "Price (€)"],
+    state.assets.filter((s) => held.has(s.asset)).map((s) => el("tr", {},
+      el("td", {}, heading(s.asset, s.ticker || s.code || "manual entry", TINTS[s.category])),
+      el("td", { class: "muted" }, formatDate(s.price_date)),
+      el("td", {}, el("input", { value: s.ticker || "", "data-initial": s.ticker || "", "data-ticker": s.asset, placeholder: "none", "aria-label": `Yahoo ticker of ${s.asset}` })),
+      el("td", {}, el("input", { inputmode: "decimal", value: asText(s.price), "data-initial": asText(s.price), "data-asset": s.asset, "aria-label": `Price of ${s.asset}` }))))));
+  $("#list-holdings").replaceChildren(...state.holdings.map((a) => el("option", { value: a.name })));
 }
 
-function afficher(nouvel) {
-  etat = nouvel;
-  ensemble(); remplirFiltres(); supports(); totalParSupport(); totalParCompte(); totalParNature(); formulaire(); operations(); misAJour();
+function render(next) {
+  state = next;
+  overview(); fillFilters(); assets(); totalByAsset(); totalByAccount(); totalByKind(); fillForm(); operations(); updateView();
 }
 
-let minuteur;
-function annoncer(contenu) {
+let timer;
+function announce(content) {
   const m = $("#message");
-  m.textContent = contenu;
+  m.textContent = content;
   m.style.display = "block";
-  clearTimeout(minuteur);
-  minuteur = setTimeout(() => (m.style.display = "none"), 4000);
+  clearTimeout(timer);
+  timer = setTimeout(() => (m.style.display = "none"), 4000);
 }
 
-async function envoyer(url, corps, succes) {
+async function send(url, body, success) {
   try {
-    const reponse = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
-    const donnees = await reponse.json();
-    if (!reponse.ok) throw new Error(donnees.erreur);
-    afficher(donnees);
-    annoncer(succes);
+    const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    render(data);
+    announce(success);
     return true;
-  } catch (erreur) {
-    annoncer(erreur.message);
+  } catch (error) {
+    announce(error.message);
     return false;
   }
 }
 
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("nav button").forEach((x) => x.setAttribute("aria-selected", x === b));
-  document.querySelectorAll(".vue").forEach((v) => v.classList.toggle("active", v.id === b.dataset.vue));
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === b.dataset.view));
   scrollTo(0, 0);
 }));
-for (const id of ["#compte", "#classe", "#support"]) $(id).addEventListener("input", ajuster);
+for (const id of ["#accountLabel", "#asset_class", "#asset"]) $(id).addEventListener("input", adjust);
 
 $("#operation").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const connu = comptesConnus()[$("#compte").value];
-  const corps = {};
-  for (const id of ["type", "date", "support", "categorie", "cotation", "montant", "parts", "frais"]) corps[id] = $("#" + id).value;
-  for (const id of ["classe", "enveloppe", "etablissement"]) corps[id] = connu ? connu[id] : $("#" + id).value;
-  if (await envoyer("/api/operation", corps, "Opération ajoutée."))
-    for (const id of ["support", "categorie", "cotation", "montant", "parts", "frais"]) $("#" + id).value = "";
-  ajuster();
+  const match = knownAccounts()[$("#accountLabel").value];
+  const body = {};
+  for (const id of ["type", "date", "asset", "category", "ticker", "amount", "units", "fees"]) body[id] = $("#" + id).value;
+  for (const id of ["asset_class", "account", "institution"]) body[id] = match ? match[id] : $("#" + id).value;
+  if (await send("/api/operation", body, "Operation added."))
+    for (const id of ["asset", "category", "ticker", "amount", "units", "fees"]) $("#" + id).value = "";
+  adjust();
 });
 
-$("#cours").addEventListener("submit", (e) => {
+const edited = () => [...document.querySelectorAll("#table-prices input")].filter((i) => i.value !== i.dataset.initial);
+
+$("#prices").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const modifies = [...document.querySelectorAll("#table-cours input")].filter((i) => i.value !== i.dataset.initial);
-  if (!modifies.length) return annoncer("Aucun cours modifié.");
-  envoyer("/api/cours", { date: $("#date-cours").value, cours: Object.fromEntries(modifies.map((i) => [i.dataset.support, i.value])) }, `${modifies.length} cours mis à jour.`);
+  const changed = edited();
+  if (!changed.length) return announce("Nothing changed.");
+  const by = (field) => Object.fromEntries(changed.filter((i) => i.dataset[field]).map((i) => [i.dataset[field], i.value]));
+  const tickers = by("ticker");
+  if (await send("/api/prices", { date: $("#date-prices").value, prices: by("asset"), tickers }, "Changes saved.") && Object.keys(tickers).length) refresh();
 });
 
-$("#avoir-nom").addEventListener("input", () => {
-  const a = etat.avoirs.find((x) => x.nom === $("#avoir-nom").value);
+$("#holding-name").addEventListener("input", () => {
+  const a = state.holdings.find((x) => x.name === $("#holding-name").value);
   if (!a) return;
-  $("#avoir-enveloppe").value = a.enveloppe;
-  $("#avoir-valeur").value = texte(a.valeur);
-  $("#avoir-investi").value = texte(a.investi);
-  $("#avoir-nature").value = a.nature || "";
-  $("#avoir-date").value = a.date_achat || "";
+  $("#holding-account").value = a.account;
+  $("#holding-value").value = asText(a.value);
+  $("#holding-invested").value = asText(a.invested);
+  $("#holding-nature").value = a.nature || "";
+  $("#holding-date").value = a.purchase_date || "";
 });
-$("#avoir").addEventListener("submit", async (e) => {
+$("#holding").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const corps = { nom: $("#avoir-nom").value, enveloppe: $("#avoir-enveloppe").value, valeur: $("#avoir-valeur").value, investi: $("#avoir-investi").value, nature: $("#avoir-nature").value, date_achat: $("#avoir-date").value };
-  if (await envoyer("/api/avoir", corps, "Avoir enregistré.")) e.target.reset();
+  const body = { name: $("#holding-name").value, account: $("#holding-account").value, value: $("#holding-value").value, invested: $("#holding-invested").value, nature: $("#holding-nature").value, purchase_date: $("#holding-date").value };
+  if (await send("/api/holding", body, "Holding saved.")) e.target.reset();
 });
 
-async function actualiser() {
-  $("#actualiser").disabled = true;
-  $("#bilan").textContent = "Recherche des cours…";
+async function refresh() {
+  $("#refresh").disabled = true;
+  $("#summary").textContent = "Fetching prices…";
   try {
-    const reponse = await fetch("/api/actualiser", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
-    const donnees = await reponse.json();
-    if (!reponse.ok) throw new Error(donnees.erreur);
-    // Ne pas effacer une saisie manuelle en cours.
-    const saisies = [...document.querySelectorAll("#table-cours input")].filter((i) => i.value !== i.dataset.initial).map((i) => [i.dataset.support, i.value]);
-    afficher(donnees);
-    for (const [nom, v] of saisies) { const i = document.querySelector(`[data-support="${CSS.escape(nom)}"]`); if (i) i.value = v; }
-    const { mis_a_jour, refus } = donnees.actualisation;
-    $("#bilan").textContent = [`${mis_a_jour} cours à jour.`, ...Object.entries(refus).map(([n, m]) => `${n} : ${m}.`)].join(" ");
-    if (Object.keys(refus).length) annoncer("Certains cours n'ont pas été mis à jour : voir « Mise à jour ».");
-  } catch (erreur) {
-    $("#bilan").textContent = `Actualisation impossible : ${erreur.message}`;
+    const response = await fetch("/api/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    // Keep whatever is being typed.
+    const typed = edited().map((i) => [i.dataset.asset ? "asset" : "ticker", i.dataset.asset || i.dataset.ticker, i.value]);
+    render(data);
+    for (const [field, name, v] of typed) { const i = document.querySelector(`[data-${field}="${CSS.escape(name)}"]`); if (i) i.value = v; }
+    const { updated, refused } = data.refresh;
+    $("#summary").textContent = [`${updated} price(s) up to date.`, ...Object.entries(refused).map(([n, m]) => `${n}: ${m}.`)].join(" ");
+    if (Object.keys(refused).length) announce("Some prices were not updated: see “Update”.");
+  } catch (error) {
+    $("#summary").textContent = `Refresh failed: ${error.message}`;
   }
-  $("#actualiser").disabled = false;
+  $("#refresh").disabled = false;
 }
 
-$("#actualiser").addEventListener("click", actualiser);
-$("#date").value = $("#date-cours").value = aujourdhui;
-fetch("/api/etat").then((r) => r.json()).then(afficher).then(actualiser);
+$("#rebuild").addEventListener("click", async () => {
+  if (!confirm("Rebuild the whole curve from the dates of your operations and holdings?\nHand-entered values are applied from their purchase date. The previous curve is kept as a file.")) return;
+  $("#rebuild").disabled = true;
+  announce("Rebuilding the curve…");
+  await send("/api/rebuild", {}, "Curve rebuilt.");
+  $("#rebuild").disabled = false;
+});
+$("#refresh").addEventListener("click", refresh);
+$("#date").value = $("#date-prices").value = today;
+fetch("/api/state").then((r) => r.json()).then(render).then(refresh);
 </script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+name,asset_class,account,invested,fees,value,value_date,nature,purchase_date
+Current account,Other,Current account,850.0,0.0,850.0,2026-12-15,,
+Solar project,Other,Example Platform,300.0,9.0,300.0,2026-12-15,Bonds,2026-03-20
+Young company,Other,Example Platform,150.0,0.0,150.0,2026-12-15,Private equity,2026-09-02
