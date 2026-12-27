@@ -1,0 +1,5 @@
+donnees/
+__pycache__/
+*.bak
+*.tmp
+.DS_Store
