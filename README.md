@@ -12,7 +12,7 @@ Il faut Python 3.9 ou plus récent et un navigateur récent (Chrome 117, Firefox
 Safari 17.4 ou plus).
 
 ```bash
-git clone <adresse-du-dépôt> suivi-patrimoine
+git clone https://github.com/AmauryFaure/suivi-patrimoine.git
 ```
 
 ```bash
