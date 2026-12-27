@@ -25,6 +25,8 @@ Pour découvrir avec des données fictives (une copie jetable, rien n'est gardé
 python3 tracker.py --demo
 ```
 
+La démo s'ouvre sur <http://127.0.0.1:8770>, sans gêner un tracker déjà lancé.
+
 Pour commencer avec les vôtres :
 
 ```bash

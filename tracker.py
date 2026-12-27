@@ -413,16 +413,19 @@ class Serveur(BaseHTTPRequestHandler):
 
 
 def principal():
+    port = PORT
     if "--demo" in sys.argv:
+        # Un port à part : la démonstration tourne à côté de votre tracker.
+        port = int(os.environ.get("PATRIMOINE_PORT", "8770"))
         # Une copie jetable : la démonstration ne touche jamais à vos données.
         copie = tempfile.mkdtemp(prefix="patrimoine-demo-")
         shutil.copytree(DOSSIER / "exemple", copie, dirs_exist_ok=True)
         os.environ["PATRIMOINE_DONNEES"] = copie
-    adresse = f"http://127.0.0.1:{PORT}/"
+    adresse = f"http://127.0.0.1:{port}/"
     try:
-        serveur = ThreadingHTTPServer(("127.0.0.1", PORT), Serveur)
+        serveur = ThreadingHTTPServer(("127.0.0.1", port), Serveur)
     except OSError:
-        sys.exit(f"Le port {PORT} est déjà pris. Le tracker tourne peut-être déjà : {adresse}")
+        sys.exit(f"Le port {port} est déjà pris. Le tracker tourne peut-être déjà : {adresse}")
     print(f"Suivi du patrimoine : {adresse}\nCtrl+C pour arrêter.")
     if "--sans-navigateur" not in sys.argv:
         webbrowser.open(adresse)
